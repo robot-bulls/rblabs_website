@@ -3083,6 +3083,17 @@ function setSaleStatus(sessionId, status) {
             return hay.indexOf(search) !== -1;
           });
         }
+        // Newest first; rows with an unreadable date go last, keeping their server order.
+        function rowTime(r) {
+          var t = new Date(r.created_at).getTime();
+          return isNaN(t) ? -Infinity : t;
+        }
+        rows = rows.slice().sort(function (a, b) {
+          var ta = rowTime(a);
+          var tb = rowTime(b);
+          if (ta === tb) return 0;
+          return tb > ta ? 1 : -1;
+        });
         return rows;
       }
 
