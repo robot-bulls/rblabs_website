@@ -432,3 +432,48 @@
         font-size: 0.7rem;
     }
 }
+
+/* Secondary rent options (the main buttons are about buying) */
+.hero-rent-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 10px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+}
+.hero-rent-link span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(255, 255, 255, 0.55);
+}
+.hero-rent-link i { font-size: 12px; transition: transform 0.2s ease; }
+.hero-rent-link:hover span { text-decoration-color: #ffffff; }
+.hero-rent-link:hover i { transform: translateX(3px); }
+[dir="rtl"] .hero-rent-link:hover i { transform: translateX(-3px); }
+
+.family-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 50px;
+}
+@media (max-width: 480px) {
+    .family-actions { flex-direction: column; padding: 0 20px; }
+    .family-actions .btn { width: 100%; justify-content: center; }
+}
+.family-actions .btn-secondary {
+    background: transparent;
+    box-shadow: none;
+    border: 1px solid rgba(0, 0, 0, 0.22) !important;
+}
+.family-actions .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(0, 0, 0, 0.4) !important;
+}

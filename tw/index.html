@@ -521,6 +521,23 @@
     </script>
 
     <!-- Hero Section -->
+<style>
+    .hero .hero-description { max-width: 520px; }
+    .hero .hero-background::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 20, 0.55) 0%, rgba(10, 12, 20, 0) 55%); pointer-events: none; }
+    @media (max-width: 768px) {
+        .hero { align-items: flex-end; min-height: 100vh; min-height: 100svh; padding-bottom: 40px; }
+        .hero .hero-background::after { background: linear-gradient(to top, rgba(8, 10, 18, 0.88) 0%, rgba(8, 10, 18, 0.7) 35%, rgba(8, 10, 18, 0) 68%); }
+        .hero .container { padding-left: 12px; padding-right: 12px; }
+        .hero .hero-content { padding: 0 6px; }
+        .hero .hero-title { font-size: 2.6rem; margin-bottom: 1rem; }
+        .hero .hero-description { font-size: 1rem; line-height: 1.5; margin-bottom: 1.5rem; max-width: none; text-wrap: pretty; }
+        .hero .hero-cta { margin-bottom: 0; align-items: center; }
+        .hero .hero-cta .btn-minimal { width: auto; min-width: 230px; max-width: 280px; justify-content: center; }
+    }
+    @media (max-width: 768px) {
+        .family-actions .btn { width: auto; min-width: 230px; max-width: 280px; justify-content: center; align-self: center; }
+    }
+</style>
 <div class="hero-wrapper">
     <section class="hero" id="home">
         <div class="hero-background">
@@ -597,23 +614,21 @@
             <div class="hero-badge">AI • 機器人 • 整合</div>
             <div class="hero-title">
                 <h1 class="visuallyhidden">RB Labs</h1>
-                <span class="hero-welcome">開創未來的</span>
-                <span class="hero-brand">機器人技術</span>
+                <span class="hero-welcome">我們為機器人</span>
+                <span class="hero-brand">賦予面孔</span>
                 <span style="position: absolute; left: -9999px;">RB Labs - AI 驅動的機器人解決方案</span>
             </div>
             <p class="hero-description">
                 <span style="position: absolute; left: -9999px;">RB Labs</span> RB Labs 將前沿 AI 技術與先進機器人結合，革新企業營運方式並實現流程自動化。
             </p>
             <div class="hero-cta">
-                <a href="/tw/book/?scrollTo=rent-form-section" class="btn btn-primary btn-large btn-minimal">
-                    <span>預約Robert</span>
+                <a href="/tw/robot/" class="btn btn-primary btn-large btn-minimal">
+                    <span>購買機器人</span>
                     <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
+            <a class="hero-rent-link" href="/tw/book/?scrollTo=rent-form-section"><span>預約Robert</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-        </div>
-        <div class="hero-scroll">
-            <div class="scroll-indicator"><span></span></div>
         </div>
     </section>
 </div>
@@ -704,13 +719,13 @@
             <p class="section-subtitle">每個機器人都為不同角色量身打造，從高階主管形象到溫暖款待。</p>
         </div>
         <div class="family-carousel is-static" id="familyCarousel">
-            <a class="family-card" data-index="0" href="/tw/book/?scrollTo=rent-form-section">
+            <a class="family-card" data-index="0" href="/tw/robot/?robot=0">
                 <img src="../featured/robert-family.jpg" alt="Robert" draggable="false" loading="lazy" decoding="async">
-                <span class="family-name">預約<br>Robert the Robot</span>
+                <span class="family-name">購買<br>Robert the Robot</span>
             </a>
-            <a class="family-card" data-index="1" href="/tw/book/?scrollTo=rent-form-section">
+            <a class="family-card" data-index="1" href="/tw/robot/?robot=1">
                 <img src="../featured/robertjr-family.jpg" alt="Robert Junior" draggable="false" loading="lazy" decoding="async">
-                <span class="family-name">預約<br>Robert Junior</span>
+                <span class="family-name">購買<br>Robert Junior</span>
             </a>
             <!-- Luna commented out until her image is updated - uncomment this, remove is-static above, and uncomment the dots + script below to restore the carousel
             <div class="family-card" data-index="2">
@@ -728,10 +743,14 @@
             </div>
         </div>
         -->
-        <div style="text-align: center; margin-top: 50px;">
+        <div class="family-actions">
             <a href="/tw/robot/" class="btn btn-primary">
                 <i class="fas fa-robot"></i>
                 購買機器人
+            </a>
+            <a href="/tw/book/?scrollTo=rent-form-section" class="btn btn-secondary">
+                <i class="far fa-calendar-check"></i>
+                租用機器人
             </a>
         </div>
     </div>

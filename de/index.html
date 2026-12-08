@@ -521,6 +521,23 @@
     </script>
 
     <!-- Hero Section -->
+<style>
+    .hero .hero-description { max-width: 520px; }
+    .hero .hero-background::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 20, 0.55) 0%, rgba(10, 12, 20, 0) 55%); pointer-events: none; }
+    @media (max-width: 768px) {
+        .hero { align-items: flex-end; min-height: 100vh; min-height: 100svh; padding-bottom: 40px; }
+        .hero .hero-background::after { background: linear-gradient(to top, rgba(8, 10, 18, 0.88) 0%, rgba(8, 10, 18, 0.7) 35%, rgba(8, 10, 18, 0) 68%); }
+        .hero .container { padding-left: 12px; padding-right: 12px; }
+        .hero .hero-content { padding: 0 6px; }
+        .hero .hero-title { font-size: 2.6rem; margin-bottom: 1rem; }
+        .hero .hero-description { font-size: 1rem; line-height: 1.5; margin-bottom: 1.5rem; max-width: none; text-wrap: pretty; }
+        .hero .hero-cta { margin-bottom: 0; align-items: center; }
+        .hero .hero-cta .btn-minimal { width: auto; min-width: 230px; max-width: 280px; justify-content: center; }
+    }
+    @media (max-width: 768px) {
+        .family-actions .btn { width: auto; min-width: 230px; max-width: 280px; justify-content: center; align-self: center; }
+    }
+</style>
 <div class="hero-wrapper">
     <section class="hero" id="home">
         <div class="hero-background">
@@ -597,23 +614,21 @@
             <div class="hero-badge">KI • ROBOTIK • INTEGRATION</div>
             <div class="hero-title">
                 <h1 class="visuallyhidden">RB Labs</h1>
-                <span class="hero-welcome">Die Zukunft von</span>
-                <span class="hero-brand">Robotik</span>
+                <span class="hero-welcome">Wir geben</span>
+                <span class="hero-brand">Robotern ein Gesicht</span>
                 <span style="position: absolute; left: -9999px;">RB Labs - KI-gestützte Robotiklösungen</span>
             </div>
             <p class="hero-description">
                 <span style="position: absolute; left: -9999px;">RB Labs</span> RB Labs integriert modernste KI mit fortschrittlicher Robotik, um die Betriebsabläufe von Unternehmen zu transformieren und Prozesse zu automatisieren.
             </p>
             <div class="hero-cta">
-                <a href="/de/book/?scrollTo=rent-form-section" class="btn btn-primary btn-large btn-minimal">
-                    <span>Robert buchen</span>
+                <a href="/de/robot/" class="btn btn-primary btn-large btn-minimal">
+                    <span>Roboter kaufen</span>
                     <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
+            <a class="hero-rent-link" href="/de/book/?scrollTo=rent-form-section"><span>Robert buchen</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-        </div>
-        <div class="hero-scroll">
-            <div class="scroll-indicator"><span></span></div>
         </div>
     </section>
 </div>
@@ -704,13 +719,13 @@
             <p class="section-subtitle">Jeder Roboter ist auf eine andere Rolle zugeschnitten, von repräsentativer Präsenz bis herzlicher Gastfreundschaft.</p>
         </div>
         <div class="family-carousel is-static" id="familyCarousel">
-            <a class="family-card" data-index="0" href="/de/book/?scrollTo=rent-form-section">
+            <a class="family-card" data-index="0" href="/de/robot/?robot=0">
                 <img src="../featured/robert-family.jpg" alt="Robert" draggable="false" loading="lazy" decoding="async">
-                <span class="family-name">Buchen<br>Robert the Robot</span>
+                <span class="family-name">Kaufen<br>Robert the Robot</span>
             </a>
-            <a class="family-card" data-index="1" href="/de/book/?scrollTo=rent-form-section">
+            <a class="family-card" data-index="1" href="/de/robot/?robot=1">
                 <img src="../featured/robertjr-family.jpg" alt="Robert Junior" draggable="false" loading="lazy" decoding="async">
-                <span class="family-name">Buchen<br>Robert Junior</span>
+                <span class="family-name">Kaufen<br>Robert Junior</span>
             </a>
             <!-- Luna commented out until her image is updated - uncomment this, remove is-static above, and uncomment the dots + script below to restore the carousel
             <div class="family-card" data-index="2">
@@ -728,10 +743,14 @@
             </div>
         </div>
         -->
-        <div style="text-align: center; margin-top: 50px;">
+        <div class="family-actions">
             <a href="/de/robot/" class="btn btn-primary">
                 <i class="fas fa-robot"></i>
                 Roboter kaufen
+            </a>
+            <a href="/de/book/?scrollTo=rent-form-section" class="btn btn-secondary">
+                <i class="far fa-calendar-check"></i>
+                Roboter mieten
             </a>
         </div>
     </div>

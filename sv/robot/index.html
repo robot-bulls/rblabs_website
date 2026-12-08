@@ -517,7 +517,7 @@
                 <span class="rc-pick-badge" id="rcHeroCta1"></span>
                 <span class="rc-pick-info">
                     <span class="rc-pick-name">Robert Junior</span>
-                    <span class="rc-pick-price">från $13 000</span>
+                    <span class="rc-pick-price">från $3 500</span>
                 </span>
             </button>
         </div>
@@ -537,6 +537,30 @@
             </div>
 
             <div class="rc-config">
+                <section class="rc-step rc-step-model" id="rcModelStep" hidden>
+                    <div class="rc-step-head">
+                        <h2>Välj modell</h2>
+                    </div>
+                    <div class="rc-options" id="rcModels">
+                        <button type="button" class="rc-option" data-model="1">
+                            <span class="rc-option-photo"><img src="../../featured/robot/robertJr/robertjr-1.jpg" alt=""></span>
+                            <span class="rc-option-body">
+                                <span class="rc-option-label">Hela roboten</span>
+                                <span class="rc-option-price" id="rcModelPrice1"></span>
+                            </span>
+                            <span class="rc-radio"></span>
+                        </button>
+                        <button type="button" class="rc-option" data-model="2">
+                            <span class="rc-option-photo"><img src="../../featured/robot/robertJrHead/head-1.webp" alt=""></span>
+                            <span class="rc-option-body">
+                                <span class="rc-option-label">Bara huvudet</span>
+                                <span class="rc-option-price" id="rcModelPrice2"></span>
+                            </span>
+                            <span class="rc-radio"></span>
+                        </button>
+                    </div>
+                </section>
+
                 <section class="rc-step">
                     <div class="rc-step-head">
                         <span class="rc-step-num">01</span>
@@ -656,6 +680,12 @@
             '../../featured/robot/robertJr/robertjr-3.jpg',
             '../../featured/robot/robertJr/robertjr-4.jpg',
             '../../featured/robot/robertJr/robertjr-5.jpg'
+        ] },
+        { name: 'Robert Junior Head', price: 3500, photos: [
+            '../../featured/robot/robertJrHead/head-1.webp',
+            '../../featured/robot/robertJrHead/head-2.webp',
+            '../../featured/robot/robertJrHead/head-3.webp',
+            '../../featured/robot/robertJrHead/head-4.webp'
         ] }
     ];
     var FACES = [
@@ -771,17 +801,42 @@
         renderHero();
         renderDots();
         renderThumbs();
+        restartSlides();
     }
+
+    /* photos turn by themselves; manual moves restart the wait; paused when hovered, hidden or reduced motion */
+    var slideTimer = null, slideHold = false;
+    function restartSlides() {
+        clearInterval(slideTimer);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        slideTimer = setInterval(function () {
+            if (state.robot === null || slideHold || document.hidden) return;
+            var rect = heroImgEl.getBoundingClientRect();
+            if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+            goToSlide((state.slide + 1) % slideCount());
+        }, 3500);
+    }
+    heroImgEl.addEventListener('mouseenter', function () { slideHold = true; });
+    heroImgEl.addEventListener('mouseleave', function () { slideHold = false; });
+    restartSlides();
 
     function applySelection(i) {
         state.robot = i;
         state.slide = 0;
         var cards = heroSelectEl.querySelectorAll('.rc-pick-card');
         cards.forEach(function (card, idx) {
-            var selected = idx === i;
+            /* The head-only option lives inside Robert Junior, so it keeps Junior's card selected */
+            var selected = idx === i || (idx === 1 && i === 2);
             card.classList.toggle('selected', selected);
             document.getElementById('rcHeroCta' + idx).textContent = selected ? '✓' : '';
         });
+        var modelStepEl = document.getElementById('rcModelStep');
+        modelStepEl.hidden = i === 0;
+        modelStepEl.querySelectorAll('.rc-option').forEach(function (opt) {
+            opt.classList.toggle('selected', parseInt(opt.getAttribute('data-model'), 10) === i);
+        });
+        document.getElementById('rcModelPrice1').textContent = formatUSD(ROBOTS[1].price);
+        document.getElementById('rcModelPrice2').textContent = formatUSD(ROBOTS[2].price);
         configWrapEl.hidden = false;
         /* Show the selected robot's own photo as the "Standard face" preview */
         var stdFaceImg = document.getElementById('rcFaceStandardImg');
@@ -812,7 +867,7 @@
     }
     function updateVoiceAvailability() {
         // Robert (index 0): no standard face or voice — custom only
-        // Robert Junior (index 1): both standard and custom options
+        // Robert Junior (1) and Robert Junior Head (2): both standard and custom options
         var isRobert = state.robot === 0;
         var faceIsCustom = state.face === 1;
 
@@ -916,7 +971,7 @@
         if (state.robot === null) return;
         // Custom face costs +$1,000 only for Robert Junior; for Robert it is
         // the only option and is included in the $79,000 base price.
-        var faceCost = (state.face === 1 && state.robot === 1) ? FACES[1].cost : 0;
+        var faceCost = (state.face === 1 && state.robot !== 0) ? FACES[1].cost : 0;
         var voiceCost = state.voice >= 0 ? VOICES[state.voice].cost : 0;
         var total = ROBOTS[state.robot].price + faceCost + voiceCost;
         var parts = [ROBOTS[state.robot].name];
@@ -929,6 +984,12 @@
     heroSelectEl.querySelectorAll('.rc-pick-card').forEach(function (card) {
         card.addEventListener('click', function () {
             selectRobot(parseInt(card.getAttribute('data-robot'), 10));
+        });
+    });
+
+    document.getElementById('rcModels').querySelectorAll('.rc-option').forEach(function (opt) {
+        opt.addEventListener('click', function () {
+            applySelection(parseInt(opt.getAttribute('data-model'), 10));
         });
     });
 
@@ -1069,8 +1130,8 @@
         state.face = -1;
         state.voice = -1;
         applySelection(robotParam);
-    } else if (robotParam === 1) {
-        // Robert Junior: standard face and voice
+    } else if (robotParam === 1 || robotParam === 2) {
+        // Robert Junior / Robert Junior Head: standard face and voice
         selectFace(0);
         selectVoice(0);
         applySelection(robotParam);
@@ -1078,7 +1139,45 @@
         selectFace(state.face);
         selectVoice(state.voice);
     }
-    if (robotParam === 0 || robotParam === 1) applySelection(robotParam);
+    if (robotParam === 0 || robotParam === 1 || robotParam === 2) applySelection(robotParam);
+
+    /* Arriving from a home-page robot card (?robot=N): glide slowly down to the buy section */
+    function slowScrollTo(el, duration) {
+        var margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+        var startY = window.pageYOffset;
+        function targetY() { return Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - margin); }
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(targetY() - startY) < 4) {
+            window.scrollTo(0, targetY());
+            return;
+        }
+        var startT = null;
+        var cancelled = false;
+        /* The site sets html { scroll-behavior: smooth }, which would turn every frame's scrollTo into its
+           own little animation and make the glide stutter. Switch it off while we drive the scroll. */
+        var root = document.documentElement;
+        var prevBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        function finish() { root.style.scrollBehavior = prevBehavior; }
+        function stop() { cancelled = true; finish(); }
+        window.addEventListener('wheel', stop, { once: true, passive: true });
+        window.addEventListener('touchstart', stop, { once: true, passive: true });
+        function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+        function step(now) {
+            if (cancelled) return;
+            if (startT === null) startT = now;
+            var t = Math.min(1, (now - startT) / duration);
+            /* the target is re-read every frame, so late-loading images can't throw the landing off */
+            window.scrollTo(0, startY + (targetY() - startY) * ease(t));
+            if (t < 1) requestAnimationFrame(step); else finish();
+        }
+        requestAnimationFrame(step);
+    }
+    if (robotParam === 0 || robotParam === 1 || robotParam === 2) {
+        /* starts as soon as the page is laid out; no waiting for every image or video to finish */
+        requestAnimationFrame(function () {
+            setTimeout(function () { slowScrollTo(configRefEl, 1000); }, 150);
+        });
+    }
     if (urlParams.get('canceled') === 'true') {
         document.getElementById('rcCanceledNote').hidden = false;
     }
